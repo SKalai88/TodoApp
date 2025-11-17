@@ -1,0 +1,139 @@
+:root{
+  --bg:#0f1720;
+  --card:#0b1220;
+  --muted:#9aa6b2;
+  --accent:#60a5fa;
+  --glass: rgba(255,255,255,0.03);
+}
+
+/* page */
+body,html,#root {
+  height:100%;
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,#071126 0%, #0f1720 100%);
+  color: #e6eef6;
+}
+
+/* container */
+.app-page {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 28px;
+  box-sizing:border-box;
+}
+
+.container {
+  width:100%;
+  max-width:900px;
+  background: var(--card);
+  border-radius:12px;
+  padding:20px;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+  box-sizing:border-box;
+}
+
+
+/* title */
+.app-title {
+  margin:0 0 16px 0;
+  font-size:24px;
+  text-align:center;
+}
+
+/* input */
+.todo-input {
+  display:flex;
+  gap:8px;
+  margin-bottom:12px;
+}
+.input {
+  flex:1;
+  padding:12px 14px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.04);
+  background:var(--glass);
+  color:inherit;
+  outline:none;
+}
+.add-btn {
+  background:var(--accent);
+  color:#022;
+  border:none;
+  padding:12px 16px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* controls */
+.controls {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:14px;
+  flex-wrap:wrap;
+}
+.filter-buttons { display:flex; gap:8px; }
+.filter-btn {
+  padding:8px 12px;
+  border-radius:8px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.03);
+  cursor:pointer;
+  color:var(--muted);
+}
+.filter-btn.active { background: rgba(255,255,255,0.03); color:var(--accent); border-color:transparent; }
+.count { color:var(--muted); }
+
+/* list */
+.todo-list { display:flex; flex-direction:column; gap:8px; }
+
+/* item */
+.todo-item {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:12px;
+  border-radius:10px;
+  background: rgba(255,255,255,0.02);
+  transition: transform .12s ease, box-shadow .12s;
+}
+.todo-item.dragging { transform: scale(1.02); box-shadow: 0 10px 30px rgba(2,6,23,0.5); }
+.left{ display:flex; align-items:center; }
+.body{ flex:1; }
+.right{ display:flex; gap:8px; align-items:center; }
+
+.todo-text { cursor:text; }
+.todo-text.completed { text-decoration:line-through; opacity:0.6; color:var(--muted); }
+
+.icon-btn{
+  background:transparent;
+  border:none;
+  cursor:pointer;
+  font-size:16px;
+  padding:6px;
+  border-radius:6px;
+}
+.icon-btn:hover{ background: rgba(255,255,255,0.02); }
+.icon-btn.delete{ color:#ff7b7b; }
+
+/* edit input */
+.edit-input{
+  width:100%;
+  padding:8px;
+  border-radius:6px;
+  border:1px solid rgba(255,255,255,0.04);
+  background:transparent;
+  color:inherit;
+}
+
+/* responsive */
+@media (max-width:720px){
+  .container { padding:16px; }
+  .app-title { font-size:20px; }
+  .add-btn { padding:10px; font-size:14px; }
+}
